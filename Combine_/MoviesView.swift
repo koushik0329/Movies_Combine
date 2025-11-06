@@ -11,25 +11,27 @@ struct MoviesView: View {
     var viewModel = MovieViewModel()
     
     var body: some View {
-        List(viewModel.movies, id: \.id) { movie in
-            HStack {
-                AsyncImage(url: movie.posterURL) { poster in
-                    poster
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
-                        .frame(width: 100)
-                } placeholder: {
-                    ProgressView()
-                        .frame(width: 100)
+        NavigationStack{
+            List(viewModel.movies, id: \.id) { movie in
+                HStack {
+                    AsyncImage(url: movie.posterURL) { poster in
+                        poster
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                            .frame(width: 100)
+                    } placeholder: {
+                        ProgressView()
+                            .frame(width: 100)
+                    }
+                    
+                    Text(movie.title)
+                        .font(.headline)
                 }
-                
-                Text(movie.title)
-                    .font(.headline)
             }
-        }
-        .navigationTitle("Upcoming Movies")
-        .onAppear {
-            viewModel.fetchInitialData()
+            .navigationTitle("Movies")
+            .onAppear {
+                viewModel.fetchInitialData()
+            }
         }
     }
 }
