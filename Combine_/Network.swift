@@ -15,12 +15,16 @@ class NetworkManager {
     private init() {}
     
     func fetchMovies() -> some Publisher<MovieResponse, Error> {
-        let url = URL(string: "\(APIConstants.baseURL)")!
+        guard let url = URL(string: "\(APIConstants.baseURL)") else {
+            return Fail(error: URLError(.badURL))
+                .eraseToAnyPublisher()
+        }
         
         return URLSession
             .shared
             .dataTaskPublisher(for: url)
             .map(\.data)
             .decode(type: MovieResponse.self, decoder: jsonDecoder)
+            .eraseToAnyPublisher()
     }
 }
